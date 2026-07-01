@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html>
+<head><title>Edit Employee</title></head>
+<body>
+<h2>Edit Employee</h2>
+<form method="POST">
+    {{ form.hidden_tag() }}
+    <p>{{ form.name.label }} {{ form.name }}</p>
+    <p>{{ form.designation.label }} {{ form.designation }}</p>
+    <p>{{ form.salary_per_day.label }} {{ form.salary_per_day }}</p>
+    <p>{{ form.attendance_days.label }} {{ form.attendance_days }}</p>
+    <p>{{ form.department_id.label }} {{ form.department_id }}</p>
+    <p>{{ form.submit }}</p>
+</form>
+</body>
+</html>

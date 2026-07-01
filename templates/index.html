@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Employee Dashboard</title>
+    <style>
+        body { font-family: Arial; background: #f2f2f2; }
+        .container { width: 90%; margin: 30px auto; background: white; padding: 20px; border-radius: 10px; }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th, td { border: 1px solid #ddd; padding: 10px; text-align: center; }
+        th { background-color: #007bff; color: white; }
+        .btn { padding: 6px 10px; border-radius: 5px; text-decoration: none; }
+        .btn-add { background: #28a745; color: white; }
+        .btn-delete { background: #dc3545; color: white; }
+        .btn-pdf { background: #007bff; color: white; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Employee Payroll Dashboard</h1>
+        <a href="{{ url_for('add_employee') }}" class="btn btn-add">+ Add Employee</a>
+        <table>
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Designation</th>
+                <th>Department</th>
+                <th>Month</th>
+                <th>Total Salary (₹)</th>
+                <th>Actions</th>
+            </tr>
+            {% for emp in employees %}
+            <tr>
+                <td>{{ emp.id }}</td>
+                <td>{{ emp.name }}</td>
+                <td>{{ emp.designation }}</td>
+                <td>{{ emp.department.name }}</td>
+                <td>{{ emp.month }}</td>
+                <td>{{ emp.total_salary }}</td>
+                <td>
+                    <a href="{{ url_for('payslip', id=emp.id) }}" class="btn btn-pdf">Payslip</a>
+                    <a href="{{ url_for('delete_employee', id=emp.id) }}" class="btn btn-delete">Delete</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
+</body>
+</html>
